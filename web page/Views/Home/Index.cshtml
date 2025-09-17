@@ -1,0 +1,42 @@
+﻿<h1>Registration Page</h1>
+
+
+
+
+<form id="regForm">
+    <input type="email" placeholder="Email">
+    <input type="text" placeholder="First Name">
+    <input type="text" placeholder="Last Name">
+    <input type="password" placeholder="Password">
+    <input type="text" placeholder="City">
+    <label>
+        <input type="radio" name="gender" value="Male"> Male
+    </label>
+    <label>
+        <input type="radio" name="gender" value="Female"> Female
+    </label>
+    <select>
+        <option value="BA">BA</option>
+        <option value="Master">Master</option>
+        <option value="PhD">PhD</option>
+    </select>
+    <button type="button" id="saveBtn">Save</button>
+</form>
+
+<script>
+    const form = document.getElementById("regForm");
+    const saveBtn = document.getElementById("saveBtn");
+
+            saveBtn.addEventListener("click", () => {
+        const randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+        document.body.style.backgroundColor = randomColor;
+        alert("Form Saved Successfully!");
+    });
+    const inputs = document.querySelectorAll("input, select");
+    inputs.forEach(el => {
+      el.addEventListener("mouseover", () => {
+        el.title = "Please fill this field";
+      });
+    });
+</script>
+
